@@ -1,0 +1,9 @@
+node_modules/
+.next/
+coverage/
+.DS_Store
+*.log
+*.zip
+.env*
+!.env.example
+data/*.jsonl

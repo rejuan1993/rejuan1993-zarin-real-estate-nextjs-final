@@ -1,0 +1,385 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-green: #8CC63F;
+  --color-brand-green-dark: #7DB238;
+  --color-brand-dark: #101828;
+  --color-brand-blue: #0A192F;
+  --font-site-display: "Zarin Commercial Display", "Inter Tight", Inter, "Plus Jakarta Sans", Manrope, "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-site-text: "Zarin Commercial Text", Inter, Manrope, "Plus Jakarta Sans", "DM Sans", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-home-editorial: var(--font-site-display);
+  --font-home-text: var(--font-site-text);
+}
+
+@font-face {
+  font-family: "Zarin Commercial Display";
+  src:
+    local("Inter Tight"),
+    local("Inter"),
+    local("Plus Jakarta Sans"),
+    local("Manrope"),
+    local("Helvetica Neue"),
+    local("Aptos Display"),
+    local("Segoe UI Variable Display");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Zarin Commercial Text";
+  src:
+    local("Inter"),
+    local("Manrope"),
+    local("Plus Jakarta Sans"),
+    local("DM Sans"),
+    local("Helvetica Neue"),
+    local("Aptos"),
+    local("Segoe UI Variable Text");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+body {
+  @apply text-slate-700 bg-white;
+  font-family: var(--font-site-text);
+  font-weight: 430;
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: geometricPrecision;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply text-brand-dark font-semibold tracking-tight;
+  font-family: var(--font-site-display);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  letter-spacing: 0;
+  line-height: 1.06;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+h1,
+h1.font-black,
+h1.font-extrabold,
+h1.font-bold {
+  font-weight: 780 !important;
+}
+
+h2,
+h2.font-black,
+h2.font-extrabold,
+h2.font-bold {
+  font-weight: 720 !important;
+}
+
+h3,
+h3.font-black,
+h3.font-extrabold,
+h3.font-bold,
+a h3,
+.group h3 {
+  font-weight: 690 !important;
+}
+
+h4,
+h5,
+h6 {
+  font-weight: 650 !important;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-site-text);
+}
+
+p,
+li {
+  line-height: 1.65;
+  font-weight: 430;
+}
+
+.tracking-tight,
+.tracking-tighter {
+  letter-spacing: 0 !important;
+}
+
+.font-black {
+  font-weight: 760 !important;
+}
+
+.font-extrabold {
+  font-weight: 730 !important;
+}
+
+.font-bold {
+  font-weight: 670 !important;
+}
+
+.font-semibold {
+  font-weight: 620 !important;
+}
+
+.font-medium {
+  font-weight: 500 !important;
+}
+
+.site-header {
+  font-family: var(--font-site-display);
+}
+
+.site-header a,
+.site-header button {
+  font-weight: 660 !important;
+  letter-spacing: 0;
+}
+
+.site-header [href^="tel:"] {
+  font-family: var(--font-site-text);
+  font-weight: 620 !important;
+  letter-spacing: 0;
+}
+
+.site-header a[class*="bg-"] {
+  font-weight: 700 !important;
+}
+
+:where(button, [role="button"], a[class*="bg-"], a[class*="rounded"]) {
+  font-family: var(--font-site-display);
+  font-weight: 680;
+  letter-spacing: 0;
+}
+
+:where(label, [class*="uppercase"], [class*="tracking-wider"], [class*="tracking-widest"]) {
+  font-family: var(--font-site-display);
+  letter-spacing: 0;
+}
+
+form label,
+label {
+  font-weight: 620 !important;
+}
+
+input,
+select,
+textarea {
+  font-weight: 450;
+}
+
+input::placeholder,
+textarea::placeholder {
+  font-weight: 430;
+}
+
+:where([class*="text-5xl"], [class*="text-6xl"], [class*="text-7xl"], [class*="text-8xl"]) {
+  font-family: var(--font-site-display);
+  font-weight: 780;
+}
+
+.route-loading-bar {
+  will-change: transform;
+}
+
+.route-loading-bar-active {
+  animation: routeLoadingSweep 1.15s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+button,
+[role="button"],
+a[href],
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(
+  button:not(:disabled),
+  [role="button"],
+  a[href],
+  input[type="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="reset"]:not(:disabled)
+) {
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-property: color, background-color, border-color, box-shadow, opacity, filter, transform, scale, translate;
+}
+
+:where(
+  button:not(:disabled),
+  [role="button"],
+  a[href][class*="bg-"],
+  a[href][class*="rounded"],
+  input[type="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="reset"]:not(:disabled)
+) {
+  transform-origin: center;
+}
+
+:where(
+  button:not(:disabled),
+  [role="button"],
+  a[href],
+  input[type="button"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="reset"]:not(:disabled)
+):active {
+  scale: 0.97;
+  translate: 0 1px;
+}
+
+:where(
+  a[href]:not(.no-global-link-motion):not(:has(img)):not(:has(h1, h2, h3, h4, h5, h6, p)):not([class*="bg-"]):not([class*="rounded"]):not([class*="shadow"])
+) {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.28em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :where(
+    button:not(:disabled),
+    [role="button"],
+    a[href][class*="bg-"],
+    a[href][class*="rounded"],
+    input[type="button"]:not(:disabled),
+    input[type="submit"]:not(:disabled),
+    input[type="reset"]:not(:disabled)
+  ):hover {
+    translate: 0 -1px;
+    filter: brightness(1.03);
+  }
+
+  :where(
+    a[href]:not(.no-global-link-motion):not(:has(img)):not(:has(h1, h2, h3, h4, h5, h6, p)):not([class*="bg-"]):not([class*="rounded"]):not([class*="shadow"])
+  ):hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.home-premium-type,
+.home-nav-premium-type {
+  font-family: var(--font-site-text);
+}
+
+.home-premium-type h1 {
+  font-family: var(--font-site-display);
+  font-weight: 780;
+  letter-spacing: 0;
+  line-height: 1.06;
+}
+
+.home-premium-type h2 {
+  font-family: var(--font-site-display);
+  font-weight: 720;
+  letter-spacing: 0;
+  line-height: 1.08;
+}
+
+.home-premium-type h3 {
+  font-family: var(--font-site-display);
+  font-weight: 690;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+.home-premium-type h4,
+.home-premium-type h5,
+.home-premium-type h6 {
+  font-family: var(--font-site-display);
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+.home-premium-type p {
+  letter-spacing: 0;
+  line-height: 1.65;
+  font-weight: 430;
+}
+
+.home-premium-type a,
+.home-premium-type button,
+.home-nav-premium-type a,
+.home-nav-premium-type button {
+  font-family: var(--font-site-display);
+  letter-spacing: 0;
+}
+
+.home-nav-premium-type a,
+.home-nav-premium-type button {
+  font-weight: 660 !important;
+}
+
+.home-nav-premium-type [href^="tel:"] {
+  font-family: var(--font-site-text);
+  font-weight: 620 !important;
+}
+
+.home-premium-type :where(button, a[class*="bg-"], a[class*="rounded"]) {
+  font-weight: 700;
+}
+
+.home-premium-type :where([class*="uppercase"], label) {
+  font-family: var(--font-site-display);
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.home-premium-type :where(input, textarea, select) {
+  font-family: var(--font-site-text);
+  font-weight: 450;
+}
+
+.home-premium-type input::placeholder,
+.home-premium-type textarea::placeholder {
+  font-family: var(--font-site-text);
+  font-weight: 460;
+}
+
+@keyframes routeLoadingSweep {
+  0% {
+    transform: translateX(-100%) scaleX(0.28);
+  }
+  45% {
+    transform: translateX(-8%) scaleX(0.62);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.26);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .route-loading-bar {
+    animation: none;
+    transform: none;
+  }
+
+  :where(button, [role="button"], a[href]) {
+    scale: 1 !important;
+    translate: 0 0 !important;
+  }
+}
